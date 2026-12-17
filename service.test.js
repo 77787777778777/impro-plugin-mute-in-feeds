@@ -24,7 +24,7 @@ async function load({ saveData, services = true } = {}) {
   }
   if (services) {
     Plugin.prototype.registerService = function (name, handler) {
-      assert.equal(name, "mute.v1");
+      assert.equal(name, "mute");
       this.mute = handler;
     };
   }

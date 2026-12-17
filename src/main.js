@@ -11,7 +11,7 @@ class MuteInFeedsPlugin extends Plugin {
     );
 
     this.pendingWrite = Promise.resolve();
-    this.registerService?.("mute.v1", ({ did, handle }) => {
+    this.registerService?.("mute", ({ did, handle }) => {
       if (
         typeof did !== "string" ||
         !/^did:(plc|web):[^\s/]+$/.test(did) ||
