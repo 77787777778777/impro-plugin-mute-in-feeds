@@ -10,7 +10,7 @@ var MuteInFeedsPlugin = class extends import_impro_plugin.Plugin {
       ])
     );
     this.pendingWrite = Promise.resolve();
-    this.registerService?.("mute", ({ did, handle }) => {
+    this.registerService("mute", ({ did, handle }) => {
       if (typeof did !== "string" || !/^did:(plc|web):[^\s/]+$/.test(did) || did === this.app.currentUser?.did || handle != null && typeof handle !== "string") {
         throw new Error("Invalid account");
       }

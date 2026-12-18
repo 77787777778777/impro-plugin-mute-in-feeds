@@ -4,8 +4,6 @@ Adds a "Mute in feeds" button to posts and profiles. Clicking this button will h
 
 You can visit the plugin settings page to see a list of profiles you've muted.
 
-## Plugin service
+### For plugin authors
 
-On Impro hosts with plugin services, request `"mute-in-feeds/mute"` in `permissions.services`. Use the same key for both SDK calls. Check availability with `await this.hasService(key)`, then call `await this.callService(key, { did, handle })`. Supply another account's PLC or web DID and an optional handle.
-
-The call resolves without a value after saving the feed mute or if already muted. It rejects invalid accounts, self-mutes and failed saves. Repeated calls preserve the original mute date. The service never unmutes or changes the global account mute.
+This plugin exposes a service that lets you call the muting function from another plugin. Simply request `"mute-in-feeds/mute"` in `permissions.services` and call `await this.callService("mute-in-feeds/mute", { did, handle })`.
